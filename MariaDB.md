@@ -42,3 +42,13 @@ Create an account with
 # Granting User Database Privileges
 
     MariaDB [(none)]> GRANT ALL PRIVILEGES ON checkers.* TO 'user'@'localhost';
+
+# Connecting Checkers to the Database
+
+Create a file in `~/.config/dbConfig.json`. The file should contain the following:
+
+    {
+        "user":"AzureDiamond",
+        "password":"hunter2",
+        "host":"localhost"
+    }
