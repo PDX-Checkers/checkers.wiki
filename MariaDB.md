@@ -45,7 +45,7 @@ Create an account with
 
 # Connecting Checkers to the Database
 
-Create a file in `~/.config/dbConfig.json`. The file should contain the following:
+Create a file in `~/.config/dbConfig.json`. The file should contain the following, with your username and password changed to fit your own configuration.
 
     {
         "user":"AzureDiamond",
