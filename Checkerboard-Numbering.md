@@ -1,4 +1,4 @@
-See [here](http://www.bobnewell.net/nucleus/checkers.php?itemid=289), but offset by 1.
+See [here](http://www.bobnewell.net/nucleus/checkers.php?itemid=289), but offset by 1. Black pieces start at the top and move downward. Red pieces start at the the bottom and move upward.
 
         0     1     2     3
      4     5     6     7
