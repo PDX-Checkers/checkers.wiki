@@ -101,3 +101,72 @@ Example response:
             }
         }
     }
+
+## Game
+
+So, you've joined a game. You can do exactly two things right now.
+
+### get_state
+
+Gets the current board state.
+
+Example request:
+
+    {
+        "request_type" : "get_state"
+    }
+
+Example response:
+
+    {
+        "response_type":"board_state",
+        "red_id":"pog2",
+        "black_id":"pogtastic",
+        "board_state": {
+            "board":[3,3,3,3,3,3,3,3,3,3,3,3,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1],
+            "gameState": {
+                "currentState":"RegularTurn",
+                "color":2
+            }
+        }
+    }
+
+### move
+
+Sends a move to the server. Sending a valid move will get you a `JSONValidMoveResponse`. Sending an invalid move will get you a `JSONInvalidMoveResponse`.
+
+Example request:
+
+    {
+        "request_type" : "move", 
+        "move" : {
+            "source" : 8, 
+            "target" : 13
+        }
+    }
+
+Example `valid_move` response:
+
+    {
+        "response_type":"valid_move",
+        "board_state": {
+            "board":[3,3,3,3,3,3,3,3,0,3,3,3,0,3,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1],
+            "gameState": {
+                "currentState":"RegularTurn",
+                "color":1
+            }
+        }
+    }
+
+Example `invalid_move` response:
+
+    {
+        "response_type":"invalid_move",
+        "board_state": {
+            "board":[3,3,3,3,3,3,3,3,0,3,3,3,0,3,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1],
+            "gameState": {
+                "currentState":"RegularTurn",
+                "color":1
+            }
+        }
+    }
