@@ -49,4 +49,6 @@ Index.tsx -> App.tsx -> Login.tsx
 
 Index.tsx instantiates an app, which in turn instantiates the other elements, which are displayed conditionally based on the current state.
 
- 
+## Websockets
+
+To interact with the backend, the frontend uses a websocket connection. As each browser would only contain a single websocket connection at a time, there is a single set of global methods that are used to manage the current websocket, allowing easy reassignment of websocket request handling between different states of the application.
