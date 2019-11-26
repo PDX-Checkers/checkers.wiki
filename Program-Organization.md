@@ -16,6 +16,14 @@ The controller itself subscribes users' WebSockets to a "game room" of sorts. Us
 
 Much of the ActiveGameController's logic involves parsing WebSocket requests and performing changes to its state / responding to the requests.
 
+## UserController
+
+This is a very simple overnight endpoint that handles registering, logging in, and logging out.
+
+There are no requirements for the username or password, other than the username must be unique from other, already created accounts. It's **totally** secure.
+
+Authentication is handled via a combination of PassportJs and FileStore to persist user sessions in the backend.
+
 ## ActiveGame
 
 All of these files are located in `src/BoardClasses`.
@@ -29,3 +37,16 @@ Lastly, the `Board` object contains the actual logic for moving pieces. It and t
 ## JSONRequest and JSONResponse
 
 These are Typescript abstract base classes that are intended to standardize the serializing and deserializing of the WebSocket API. They are located in `src/JSONClasses`.
+
+# Frontend
+
+The frontend is a single, very simple web page built using React + Typescript. The general structure of the React components is as follows, with each component on the left of the arrow containing the component on the right:
+
+Index.tsx -> App.tsx -> Login.tsx
+                     -> GamesBrowser.tsx -> Game.tsx
+                     -> Board.tsx -> Piece.tsx
+                                  -> Square.tsx
+
+Index.tsx instantiates an app, which in turn instantiates the other elements, which are displayed conditionally based on the current state.
+
+ 
