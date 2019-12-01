@@ -102,6 +102,30 @@ Example response:
         }
     }
 
+### join_game
+
+Joins a game in progress as a spectator. You must provide the gameID of the game you want to access.
+
+Example request:
+
+    {
+        "request_type" : "spectate_game", 
+        "gameID" : "lDrCjIqHScSEOpJ"
+    }
+
+Example response:
+
+    {
+        "response_type":"spectated_game",
+        "board_state": {
+            "board":[3,3,3,3,3,3,3,3,3,3,3,3,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1],
+            "gameState": {
+                "currentState":"RegularTurn",
+                "color":2
+            }
+        }
+    }
+
 ## Game
 
 So, you've joined a game. You can do exactly two things right now.
@@ -169,4 +193,14 @@ Example `invalid_move` response:
                 "color":1
             }
         }
+    }
+
+### leave_game
+
+As a spectator, you can leave a game and rejoin the game room. The game will unsubscribe the socket from the game and subscribe it to the game room's API.
+
+Example request:
+
+    {
+        "request_type" : "leave_game"
     }
